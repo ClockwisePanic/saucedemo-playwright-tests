@@ -6,6 +6,8 @@ class CartPage:
         self.items = page.locator(".cart_item")
         self.header = page.get_by_text("Your Cart")
         self.cart_badge = page.locator(".shopping_cart_badge")
+        self.checkout_button = page.get_by_role("button", name = "Checkout")
+        self.continue_shopping = page.get_by_role("button", name = "continue-shopping")
 
     def item(self, product_name: str) -> Locator:
         return self.items.filter(has_text = product_name)
