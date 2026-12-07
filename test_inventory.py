@@ -9,8 +9,9 @@ def test_inventory_page(logged_in_page: Page):
 
 def test_cart(logged_in_page: Page):
     inventory = InventoryPage(logged_in_page)
-    expect(inventory.header).to_be_visible()
     inventory.add_to_cart("Sauce Labs Backpack")
+
+    expect(inventory.cart_badge).to_have_text("1")
     inventory.open_cart()
 
     expect(logged_in_page).to_have_url(re.compile("cart"))

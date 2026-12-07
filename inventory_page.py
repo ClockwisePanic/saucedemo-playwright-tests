@@ -7,6 +7,7 @@ class InventoryPage:
         self.cart_button = page.locator(".shopping_cart_link")
         self.names = page.locator(".inventory_item_name")
         self.sort_dropdown = page.locator(".product_sort_container")
+        self.cart_badge = page.locator(".shopping_cart_badge")
 
     def add_to_cart(self, product_name: str)-> None:
         product = self.page.locator(".inventory_item").filter(has_text = product_name)
