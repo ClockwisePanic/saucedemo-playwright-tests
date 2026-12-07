@@ -6,6 +6,7 @@ class LoginPage:
         self.username = page.get_by_placeholder("Username")
         self.password = page.get_by_placeholder("Password")
         self.login_button = page.get_by_role("button", name="Login")
+        self.error_message = page.locator("[data-test='error']")
 
     def goto(self) -> None:
         self.page.goto("https://www.saucedemo.com")
