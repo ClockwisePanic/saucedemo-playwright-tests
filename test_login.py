@@ -2,6 +2,10 @@ import re
 from playwright.sync_api import Page, expect
 from login_page import LoginPage
 
+def test_title(page: Page):
+    page.goto("https://www.saucedemo.com")
+    expect(page).to_have_title("Swag Labs")
+
 def test_login_page(page: Page):
     login_page = LoginPage(page)
     login_page.goto()
